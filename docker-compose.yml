@@ -1,0 +1,28 @@
+name: foh-trainer
+services:
+  foh-trainer:
+    image: ghcr.io/daviied/foh-trainer:latest
+    container_name: foh-trainer
+    restart: unless-stopped
+    ports:
+      - "8092:8080"
+    environment:
+      APP_PASSWORD: "change-this-password" # minimum 8 characters, the server does not start with this default
+      SECRET_KEY: "" # optional long random text, keeps you logged in after a restart
+      TRUST_PROXY: "1" # 1 = behind nginx, 0 = direct access
+      SESSION_DAYS: "30"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+x-casaos:
+  architectures: [amd64, arm64]
+  main: foh-trainer
+  category: Education
+  title:
+    en_us: FOH Screen Trainer
+  description:
+    en_us: Unofficial trainer for the X32 console display
+  icon: https://raw.githubusercontent.com/daviied/foh-trainer/main/static/icons/icon-512.png
+  index: /
+  port_map: "8092"
+  scheme: http
